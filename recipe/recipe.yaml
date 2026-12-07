@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "2.11.2"
+  version: "2.13.0"
   python_check_max: "3.15"
   pytest_k: |-
     not (
@@ -23,19 +23,11 @@ package:
 
 source:
   - url: https://files.pythonhosted.org/packages/source/c/category_encoders/category_encoders-${{ version }}.tar.gz
-    sha256: 04a6334d83be3b5c94c1d599114819b19bace5823d6eb260f415fa37d7761318
+    sha256: 0ac6d59204a6e2b06301b2154558add92e8356dce3c0fd82a4f733ce11515db2
     target_directory: dist
-  # bad upstream tag?
-  - if: match(version, "2.11.2.*")
-    then:
-      - url: https://github.com/scikit-learn-contrib/category_encoders/archive/v2.12.2.tar.gz
-        sha256: e9d9e7e2dcfdd93e1ada7680c5d3333d1da6d16901a34b678b05c6789fa03d38
-        target_directory: src
-    else:
-      - url: https://github.com/scikit-learn-contrib/category_encoders/archive/v${{ version }}.tar.gz
-        sha256: e9d9e7e2dcfdd93e1ada7680c5d3333d1da6d16901a34b678b05c6789fa03d38
-        target_directory: src
-
+  - url: https://github.com/scikit-learn-contrib/category_encoders/archive/v${{ version }}.tar.gz
+    sha256: efdf181f181f240c4289e0090e40be398e94eb3c913097c2a9eec4dd27b257ba
+    target_directory: src
 
 build:
   number: 0
